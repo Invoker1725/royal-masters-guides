@@ -25,21 +25,21 @@
       "messageIds": [
         "1581365181496295476"
       ],
-      "hash": "1712d7293c4fab85342de7bc08c65b4c348fe4faa4a825c097835e1346d406fa"
+      "hash": "426f02f5c7bd9edfc0488f3a22e2be37b07360e8218b6cf5a78c7394be574975"
     },
     "es/guias/ejemplo-guia": {
       "channelId": "1581365150210855092",
       "messageIds": [
         "1581365191679938641"
       ],
-      "hash": "960f149a37c9d05bdbf77fb62c743fa0bf0e78bc9325d02c67392f3e7a59557e"
+      "hash": "385702b871ada61300c2af35e55328663af6dcd4aba6c0fb4708e863e02f4a8a"
     },
     "es/tierlist/ejemplo-tierlist": {
       "channelId": "1581365148256305254",
       "messageIds": [
         "1581365194481991832"
       ],
-      "hash": "7f1fa18a56b4d1b06fa8e2ec3c01552092c1892c97db254d907fd9e4bb560692"
+      "hash": "5f8bd30e80e71d983c90b55845cc1a082bd86756bc9d6c08651e6884c4e0495f"
     },
     "es/dungeons/royal-base": {
       "channelId": "1581365145689399346",
@@ -47,9 +47,13 @@
         "1581399897113108480",
         "1581399899486945341",
         "1581399902502522911",
-        "1581399905082015926"
+        "1581399905082015926",
+        "1581400858149519496",
+        "1581400860875952379",
+        "1581400863132614779",
+        "1581400866311639044"
       ],
-      "hash": "b579dc9fe0e3fe116387de653a943f600e75ed8c1f67f1e072a9e7cbfb4bd460"
+      "hash": "c93d62e4e2a977250f7e9b961c8d602816f9ae83afb9ebe9907105eda976ca09"
     }
   }
 }
