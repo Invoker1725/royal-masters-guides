@@ -88,3 +88,14 @@ En un mapa de salas, el localizador SHALL marcar la sala más cercana a las coor
 #### Scenario: Sala del jefe
 - **WHEN** el jugador escribe X 108 e Y 187 en Royal Base 2F
 - **THEN** se marca la sala 108,187 y el mensaje indica que es la sala del jefe
+
+### Requirement: Mapa de imagen sin coordenadas
+Un bloque `mapa` PUEDE omitir `calibracion`. En ese caso cada punto SHALL indicarse en píxeles de la imagen con `px: [x, y]`, y la leyenda y el mensaje de Discord SHALL mostrar solo el texto del punto, sin coordenadas. Usar `pos` sin calibración SHALL fallar la validación. Las imágenes que no son PNG SHALL declarar `ancho` y `alto`.
+
+#### Scenario: Arena sin ejes
+- **WHEN** un mapa de imagen sin calibración tiene un punto con `px: [725, 218]`
+- **THEN** el punto se dibuja en esa posición y la leyenda muestra solo su texto
+
+#### Scenario: pos sin calibración
+- **WHEN** un punto usa `pos` y el mapa no tiene `calibracion`
+- **THEN** la validación falla y sugiere usar `px`

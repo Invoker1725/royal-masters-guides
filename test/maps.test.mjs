@@ -34,6 +34,31 @@ test('conversión de posición de juego a porcentaje (esquinas del mapa)', () =>
   assert.equal(m.points[1].top, 87.36);
 });
 
+test('sin calibración: puntos en píxeles de la imagen, sin coordenadas en leyenda ni en Discord', () => {
+  const y = 'imagen: /img/m.png\ntitulo: Arena\npuntos:\n  - { px: [480, 641], texto: Meta }';
+  const m = parseMap(y, opts);
+  assert.equal(m.points[0].left, 50);
+  assert.equal(m.points[0].top, 50);
+  assert.equal(m.points[0].x, undefined);
+  const html = mapHtml(m);
+  assert.ok(html.includes('<li>Meta</li>'));
+  assert.ok(!html.includes('undefined'));
+  assert.equal(mapText(m, { siteUrl: 'https://x.test' }), '**Arena**: https://x.test/img/m.png\n1. Meta');
+});
+
+test('sin calibración: `pos` falla con mensaje claro, y `px` fuera de la imagen también', () => {
+  assert.throws(() => parseMap('imagen: /img/m.png\npuntos:\n  - { pos: [1, 2], texto: A }', opts), /sin `calibracion`|no tiene `calibracion`/);
+  assert.throws(() => parseMap('imagen: /img/m.png\npuntos:\n  - { px: [961, 10], texto: A }', opts), /fuera de la imagen/);
+  assert.throws(() => parseMap('imagen: /img/m.png\npuntos:\n  - { texto: A }', opts), /px/);
+});
+
+test('imagen no PNG: pide ancho y alto', () => {
+  fs.writeFileSync(path.join(publicDir, 'img', 'x.webp'), Buffer.from('RIFF0000WEBP'));
+  assert.throws(() => parseMap('imagen: /img/x.webp', opts), /ancho/);
+  const m = parseMap('imagen: /img/x.webp\nancho: 100\nalto: 50\npuntos:\n  - { px: [50, 25], texto: C }', opts);
+  assert.deepEqual([m.points[0].left, m.points[0].top], [50, 50]);
+});
+
 test('imagen inexistente falla', () => {
   assert.throws(() => parseMap(yamlMap().replace('/img/m.png', '/img/no.png'), opts), /no existe/);
 });

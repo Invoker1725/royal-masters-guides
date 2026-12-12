@@ -7,7 +7,7 @@
 
 ## 2. Contenido
 - [ ] 2.1 Guía Royal Base (es) con mapa del piso 1
-- [ ] 2.2 Mapas de los pisos 2 y 3 (piso 2 hecho, falta el piso 3)
+- [x] 2.2 Mapas de los pisos 2 y 3
 - [ ] 2.3 Traducciones en y pt
 
 ## 3. Mapa vectorial y localizador
@@ -18,3 +18,4 @@
 - [x] 3.5 Pruebas de datos, localizador, SVG y Discord
 - [x] 3.6 Mapas de tipo salas: datos de Royal Base 2F (`scripts/gen-royal-base-2f.mjs`), render y localizador
 - [x] 3.7 Pruebas de datos, geometría y localizador de salas
+- [x] 3.8 Mapas de imagen sin calibración (puntos en píxeles) y recarga de guías al cambiar archivos
