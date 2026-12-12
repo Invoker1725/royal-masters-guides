@@ -14,4 +14,5 @@ Guía de ejemplo. Reemplázala con la real.
 
 - Jefe 1: mecánica principal
 - Jefe 2: mecánica principal
+- Jefe 3: texto agregado en la prueba
 
