@@ -74,3 +74,17 @@ El mapa de Royal Base 1F SHALL tener 192 nodos, 4 nodos especiales y una ruta qu
 #### Scenario: Prueba de integridad
 - **WHEN** se ejecutan las pruebas
 - **THEN** los datos cumplen esa estructura
+
+### Requirement: Mapa de salas
+Un mapa de datos con `tipo: salas` SHALL dibujarse como una cuadrícula de salas con sus coordenadas de juego, los pasillos entre salas vecinas con flecha en ambos extremos, las salas de inicio, jefe y salida resaltadas y una flecha por cada salida del mapa.
+
+#### Scenario: Royal Base 2F
+- **WHEN** se muestra el mapa `royal-base-2f`
+- **THEN** aparecen 35 salas, 58 pasillos (20 azules en el borde y 38 grises en el interior) y 4 salidas en las esquinas
+
+### Requirement: Localizador en mapas de salas
+En un mapa de salas, el localizador SHALL marcar la sala más cercana a las coordenadas escritas e indicar su coordenada y su tipo (sala, inicio, jefe o salida). Fuera de los límites del mapa SHALL avisar.
+
+#### Scenario: Sala del jefe
+- **WHEN** el jugador escribe X 108 e Y 187 en Royal Base 2F
+- **THEN** se marca la sala 108,187 y el mensaje indica que es la sala del jefe

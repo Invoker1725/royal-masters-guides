@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { loadMaze, parseMaze, mazeHtml, mazeSvg, mazeText, locate } from '../lib/maze.mjs';
+import { loadMaze, parseMaze, mazeHtml, mazeSvg, mazeText, locate, buildCfg } from '../lib/maze.mjs';
 import { toMessages } from '../lib/markdown.mjs';
 
 const data = loadMaze('royal-base-1f');
@@ -39,16 +39,66 @@ test('la ruta es un único árbol que une los 4 nodos especiales en el centro', 
 });
 
 test('locate: posición exacta en el SVG y nodo más cercano', () => {
-  const cfg = { xmin: 10, xmax: 410, ymin: 25, ymax: 625, s: 2, ox: 64, oy: 40, nodos: data.nodos };
+  const cfg = buildCfg(parseMaze({ datos: 'royal-base-1f' }));
   const r = locate(cfg, 10, 25);
-  assert.deepEqual([r.px, r.py], [64, 40]);
+  assert.deepEqual([r.px, r.py], [72, 44]);
   assert.deepEqual(r.n, [10, 25, 'especial']);
   const r2 = locate(cfg, 32, 100);
-  assert.equal(r2.px, 64 + 22 * 2);
-  assert.equal(r2.py, 40 + 75 * 2);
+  assert.equal(r2.px, 72 + 22 * 2);
+  assert.equal(r2.py, 44 + 75 * 2);
   assert.deepEqual(r2.n.slice(0, 2), [35, 100]); // nodo más cercano a (32, 100)
   assert.equal(locate(cfg, 9, 25), null);
   assert.equal(locate(cfg, 100, 626), null);
+});
+
+test('Royal Base 2F: 35 salas, 58 pasillos (20 azules), puertas sin repetir y 4 salidas en las esquinas', () => {
+  const f2 = loadMaze('royal-base-2f');
+  assert.equal(f2.tipo, 'salas');
+  assert.equal(f2.salas.length, 35);
+  assert.equal(f2.enlaces.length, 58);
+  assert.equal(f2.enlaces.filter((e) => e.azul).length, 20);
+  const doors = f2.enlaces.flatMap((e) => [e.a, e.b]).map(([c, r, s]) => `${c},${r},${s}`);
+  assert.equal(new Set(doors).size, doors.length, 'cada puerta se usa una sola vez');
+  assert.deepEqual(
+    f2.salas.filter((s) => s.salida).map((s) => [s.x, s.y, s.salida]),
+    [[18, 108, 'N'], [198, 108, 'E'], [18, 265, 'W'], [198, 265, 'S']],
+  );
+  assert.deepEqual(f2.salas.filter((s) => s.rol === 'inicio').map((s) => [s.x, s.y]), [[108, 108]]);
+  assert.deepEqual(f2.salas.filter((s) => s.rol === 'jefe').map((s) => [s.x, s.y]), [[108, 187]]);
+  // Conectividad: se puede llegar a cualquier sala desde el inicio.
+  const adj = new Map();
+  for (const e of f2.enlaces) {
+    const a = `${e.a[0]},${e.a[1]}`;
+    const b = `${e.b[0]},${e.b[1]}`;
+    (adj.get(a) ?? adj.set(a, []).get(a)).push(b);
+    (adj.get(b) ?? adj.set(b, []).get(b)).push(a);
+  }
+  const seen = new Set(['3,0']);
+  const st = ['3,0'];
+  while (st.length) for (const v of adj.get(st.pop())) if (!seen.has(v)) (seen.add(v), st.push(v));
+  assert.equal(seen.size, 35);
+});
+
+test('locate en salas: ajusta a la sala y avisa si está fuera', () => {
+  const cfg = buildCfg(parseMaze({ datos: 'royal-base-2f' }));
+  const exact = locate(cfg, 108, 187);
+  assert.deepEqual(exact.n, [108, 187, 'jefe']);
+  assert.deepEqual([exact.px, exact.py], [44 + 24 + 3 * 92, 44 + 24 + 2 * 92]);
+  const near = locate(cfg, 110, 185);
+  assert.deepEqual(near.n, [108, 187, 'jefe']);
+  assert.deepEqual([near.px, near.py], [exact.px, exact.py], 'se ajusta al centro de la sala');
+  assert.equal(locate(cfg, 0, 0), null);
+  assert.equal(locate(cfg, 300, 187), null);
+  assert.equal(cfg.t.nearest, 'Sala');
+});
+
+test('SVG de salas: 35 salas, 58 pasillos con flechas y 4 salidas', () => {
+  const svg = mazeSvg(parseMaze({ datos: 'royal-base-2f', puntos: [{ pos: [48, 108], texto: 'x' }] }));
+  assert.equal((svg.match(/<path d="M/g) || []).length, 35);
+  assert.equal((svg.match(/<polyline/g) || []).length, 58);
+  assert.equal((svg.match(/>108,108</g) || []).length, 1);
+  assert.ok(svg.includes('START') && svg.includes('BOSS'));
+  assert.equal((svg.match(/class="mz-pt"/g) || []).length, 1);
 });
 
 test('parseMaze: errores claros', () => {
