@@ -74,7 +74,7 @@ El piso 2 desevolucionara a tu digimon, debes eliminar cada uno de los cubos par
 
 **Mecanica:** Debes moverte entre las salas y llegar al jefe final, IMPORTANTE existe el jefe secreto Craniummon y dropea el mejor objeto de la DG Digimental of Pride, el Craniummon cambia de posicion cada día
 
-Si ves que Craniummon no está en el lugar, actualízalo [dando click aquí](https://discord.com/channels/1581353909853618402/1581403401462222850).
+Si ves que Craniummon no está en el lugar, actualízalo [dando click aquí](#actualizar-jefe): elige la sala en el mapa y pulsa Sugerir.
 
 ```laberinto
 datos: royal-base-2f
@@ -84,6 +84,7 @@ jefe_movil:
   nombre: Craniummon
   icono: /img/royal-base/craniummon.png
   estado: https://raw.githubusercontent.com/Invoker1725/royal-masters-guides/estado/jefe.json
+  sugerir: https://royal-masters-jefe.darkinvo1725.workers.dev
 puntos: []
 ```
 

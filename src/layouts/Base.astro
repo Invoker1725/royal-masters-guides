@@ -55,6 +55,9 @@ const t = UI[lang];
   .mz-form label { display:flex; align-items:center; gap:.4rem; }
   .mz-form input { width:5.5rem; padding:.35rem .5rem; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:.35rem; font:inherit; }
   .mz-form input:focus { outline:2px solid var(--accent); }
+  .mz-form[hidden] { display:none; }
+  .mz-form button { padding:.4rem 1rem; background:var(--accent); color:#10151c; border:0; border-radius:.35rem; font:inherit; font-weight:700; cursor:pointer; }
+  .mz-form button:disabled { opacity:.45; cursor:default; }
   .mz-msg { min-height:1.5em; margin:.4rem 0 .6rem; }
   .mz-svg { display:block; width:100%; max-width:44rem; height:auto; }
   .mz-ax { fill:#8ea3b8; font:14px system-ui,sans-serif; }
