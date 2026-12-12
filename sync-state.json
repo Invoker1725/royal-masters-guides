@@ -1,1 +1,66 @@
-{"version":1,"categories":{},"channels":{},"guides":{}}
+{
+  "version": 1,
+  "categories": {
+    "es": "1581365143273472134",
+    "en": "1581365155114131619",
+    "pt": "1581365166505984201"
+  },
+  "channels": {
+    "es/dungeons": "1581365145689399346",
+    "es/tierlist": "1581365148256305254",
+    "es/guias": "1581365150210855092",
+    "es/digimones": "1581365152811454584",
+    "en/dungeons": "1581365157383241869",
+    "en/tierlist": "1581365159476338840",
+    "en/guias": "1581365161996976284",
+    "en/digimones": "1581365164442394644",
+    "pt/dungeons": "1581365171425771563",
+    "pt/tierlist": "1581365173749416050",
+    "pt/guias": "1581365175984852992",
+    "pt/digimones": "1581365178082271254"
+  },
+  "guides": {
+    "es/digimones/ejemplo-digimon": {
+      "channelId": "1581365152811454584",
+      "messageIds": [
+        "1581365181496295476"
+      ],
+      "hash": "1712d7293c4fab85342de7bc08c65b4c348fe4faa4a825c097835e1346d406fa"
+    },
+    "en/dungeons/ejemplo-dungeon": {
+      "channelId": "1581365157383241869",
+      "messageIds": [
+        "1581365183706697859"
+      ],
+      "hash": "abdf737d2e17f66a038cba50f03f43796c3ad776a6632ac2211bbc188bd37cc1"
+    },
+    "es/dungeons/ejemplo-dungeon": {
+      "channelId": "1581365145689399346",
+      "messageIds": [
+        "1581365186340724810"
+      ],
+      "hash": "6fe6ae4ff2369b371700805bebfac91f1e86696cfb01fa7f57f277b0f50a0d47"
+    },
+    "pt/dungeons/ejemplo-dungeon": {
+      "channelId": "1581365171425771563",
+      "messageIds": [
+        "1581365188953641090"
+      ],
+      "hash": "c5fa92bda3af4e4738dee4b0fb147b8a3b9fa2462f9a0431baae7ae0bf70e63b"
+    },
+    "es/guias/ejemplo-guia": {
+      "channelId": "1581365150210855092",
+      "messageIds": [
+        "1581365191679938641"
+      ],
+      "hash": "960f149a37c9d05bdbf77fb62c743fa0bf0e78bc9325d02c67392f3e7a59557e"
+    },
+    "es/tierlist/ejemplo-tierlist": {
+      "channelId": "1581365148256305254",
+      "messageIds": [
+        "1581365194481991832"
+      ],
+      "hash": "7f1fa18a56b4d1b06fa8e2ec3c01552092c1892c97db254d907fd9e4bb560692"
+    }
+  }
+}
