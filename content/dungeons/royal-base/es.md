@@ -103,18 +103,12 @@ puntos:
 
 ### Combates
 
-#### Combate 1: Death-X-mon
-
 ```mapa
 imagen: /img/royal-base/3f-combate-1.png
 titulo: Combate 1 - Death-X-mon
 alt: Primer combate del piso 3 contra Death-X-mon
 puntos: []
 ```
-
-_Por completar._
-
-#### Combate 2: Omegamon X
 
 ```mapa
 imagen: /img/royal-base/3f-combate-2.png

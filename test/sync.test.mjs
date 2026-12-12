@@ -189,3 +189,19 @@ test('markdown: tabla en bloque de código, imagen a URL, heading 4 a negrita, b
   assert.ok(texts.every((m) => m.length <= 2000));
   for (const m of texts) assert.equal((m.match(/```/g) || []).length % 2, 0, 'fences balanceadas');
 });
+
+test('categoría con `grupo`: un canal por guía, y mueve lo publicado en el canal común', async () => {
+  const { mock, state, run, close } = await setup();
+  await run([guide()]);
+  const old = state.guides['es/dungeons/g1'].channelId;
+  const api = new Discord({ token: 't', baseUrl: `http://localhost:${mock.port}`, minDelayMs: 0 });
+  const grouped = { ...config, categories: [{ ...config.categories[0], grupo: { es: 'DG', en: 'DG EN' } }] };
+  await runSync({ api, guildId: GUILD, config: grouped, guides: [guide()], state, siteUrl: 'https://x.test', saveState: () => {}, log: () => {} });
+  const channel = mock.channels.find((c) => c.id === state.guides['es/dungeons/g1'].channelId);
+  assert.notEqual(channel.id, old);
+  assert.equal(channel.name, 'g1');
+  assert.equal(mock.channels.find((c) => c.id === channel.parent_id).name, 'DG');
+  assert.ok(!mock.channels.some((c) => c.name === 'DG EN'), 'sin guías en ese idioma no se crea la categoría');
+  assert.equal(mock.messages.size, 1);
+  close();
+});

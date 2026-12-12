@@ -8,6 +8,8 @@ categories:
   - id: dungeons
     channel: dungeons
     names: { es: Dungeons, en: Dungeons, pt: Dungeons }
+    # Cada guía tiene su propio canal (nombre = id de carpeta), dentro de la categoría `grupo` del idioma.
+    grupo: { es: DG · Español, en: DG · English, pt: DG · Português }
     # Orden de progresión (ids de carpeta). Para reordenar, mueve una línea de sitio.
     order:
       - royal-base
