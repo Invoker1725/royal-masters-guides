@@ -9,7 +9,7 @@
 - [x] 2.2 Página por guía con aviso de traducción pendiente
 - [x] 2.3 Índices por categoría
 - [x] 2.4 Estilos y vista móvil
-- [ ] 2.5 Desplegar en Cloudflare Pages o GitHub Pages
+- [x] 2.5 Desplegar en Cloudflare Pages o GitHub Pages
 
 ## 3. Discord
 - [x] 3.1 Crear aplicación y bot en el portal de Discord, invitarlo con permisos mínimos
