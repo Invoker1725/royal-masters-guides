@@ -1,0 +1,19 @@
+# Categorías de guías. Para agregar una: nueva entrada aquí + carpeta en content/<id>/.
+# `channel` es el nombre del canal de Discord (minúsculas, sin espacios).
+languages:
+  default: es
+  supported: [es, en, pt]
+
+categories:
+  - id: dungeons
+    channel: dungeons
+    names: { es: Dungeons, en: Dungeons, pt: Dungeons }
+  - id: tierlist
+    channel: tierlist
+    names: { es: Tier List, en: Tier List, pt: Tier List }
+  - id: guias
+    channel: guias
+    names: { es: Guías, en: Guides, pt: Guias }
+  - id: digimones
+    channel: digimones
+    names: { es: Digimones, en: Digimon, pt: Digimons }

@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langs, categories, guidesFor, UI } from '../../../lib/site.mjs';
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const t = UI[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={t.home}>
+  <h1>{t.welcome}</h1>
+  <ul class="cards">
+    {categories.map((c) => (
+      <li><a href={`${base}/${lang}/${c.id}/`}><strong>{c.names[lang]}</strong><br /><span class="muted">{guidesFor(lang, c.id).length} {t.guides}</span></a></li>
+    ))}
+  </ul>
+</Base>

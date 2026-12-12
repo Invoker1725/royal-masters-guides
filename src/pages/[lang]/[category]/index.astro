@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { langs, categories, guidesFor, UI } from '../../../../lib/site.mjs';
+export const getStaticPaths = () => langs.flatMap((lang) => categories.map((c) => ({ params: { lang, category: c.id } })));
+const { lang, category } = Astro.params;
+const cat = categories.find((c) => c.id === category);
+const list = guidesFor(lang, category);
+const t = UI[lang];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base lang={lang} title={cat.names[lang]} switchPath={`${category}/`}>
+  <h1>{cat.names[lang]}</h1>
+  {list.length === 0 ? <p class="muted">{t.empty}</p> : (
+    <ul class="cards">
+      {list.map((g) => (
+        <li><a href={`${base}/${lang}/${category}/${g.id}/`}><strong>{g.title}</strong>{!g.translated && <><br /><span class="muted">{t.pending}</span></>}</a></li>
+      ))}
+    </ul>
+  )}
+</Base>

@@ -1,0 +1,17 @@
+---
+import { marked } from 'marked';
+import Base from '../../../layouts/Base.astro';
+import { langs, allGuideIds, guidesFor, UI } from '../../../../lib/site.mjs';
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => allGuideIds().map(({ category, id }) => ({ params: { lang, category, id } })));
+const { lang, category, id } = Astro.params;
+const guide = guidesFor(lang, category).find((g) => g.id === id);
+const t = UI[lang];
+const html = marked.parse(guide.body);
+---
+<Base lang={lang} title={guide.title} switchPath={`${category}/${id}/`}>
+  <h1>{guide.title}</h1>
+  <p class="muted">{t.updated}: {guide.updated}</p>
+  {!guide.translated && <p class="notice">{t.pending}</p>}
+  <article set:html={html} />
+</Base>

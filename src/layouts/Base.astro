@@ -1,0 +1,49 @@
+---
+import { UI, LANG_LABEL, langs, categories } from '../../lib/site.mjs';
+const { lang, title, switchPath = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const t = UI[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Royal Masters</title>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href={`${base}/${lang}/`}>Royal Masters</a>
+      <nav>
+        {categories.map((c) => <a href={`${base}/${lang}/${c.id}/`}>{c.names[lang]}</a>)}
+      </nav>
+      <div class="langs" aria-label={t.lang}>
+        {langs.map((l) => <a href={`${base}/${l}/${switchPath}`} aria-current={l === lang ? 'true' : undefined}>{LANG_LABEL[l]}</a>)}
+      </div>
+    </header>
+    <main><slot /></main>
+  </body>
+</html>
+<style is:global>
+  :root { --bg:#14121c; --fg:#ece9f5; --muted:#a9a3bd; --accent:#c9a227; --card:#1e1b2b; --line:#34304a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,sans-serif; }
+  a { color:var(--accent); }
+  header { display:flex; flex-wrap:wrap; gap:.75rem 1.5rem; align-items:center; padding:.75rem 1rem; background:var(--card); border-bottom:1px solid var(--line); }
+  .brand { font-weight:700; font-size:1.2rem; text-decoration:none; }
+  nav { display:flex; flex-wrap:wrap; gap:.25rem 1rem; flex:1; }
+  nav a, .langs a { text-decoration:none; color:var(--fg); }
+  nav a:hover, .langs a:hover { color:var(--accent); }
+  .langs { display:flex; gap:.75rem; font-size:.9rem; }
+  .langs a[aria-current] { color:var(--accent); font-weight:700; }
+  main { max-width:50rem; margin:0 auto; padding:1.5rem 1rem 4rem; overflow-wrap:anywhere; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(14rem,1fr)); gap:1rem; padding:0; list-style:none; }
+  .cards a { display:block; padding:1rem; background:var(--card); border:1px solid var(--line); border-radius:.5rem; text-decoration:none; color:var(--fg); }
+  .cards a:hover { border-color:var(--accent); }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .notice { background:#3a2f12; border:1px solid var(--accent); padding:.5rem .75rem; border-radius:.4rem; }
+  img, table { max-width:100%; }
+  pre { overflow-x:auto; background:var(--card); padding:.75rem; border-radius:.4rem; }
+  table { border-collapse:collapse; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--line); padding:.3rem .6rem; }
+</style>
