@@ -205,3 +205,19 @@ test('categoría con `grupo`: un canal por guía, y mueve lo publicado en el can
   assert.equal(mock.messages.size, 1);
   close();
 });
+
+test('canal de sugerencias: se crea tras el de la DG, permite escribir y publica las instrucciones una vez', async () => {
+  const { mock, state, close } = await setup();
+  const api = new Discord({ token: 't', baseUrl: `http://localhost:${mock.port}`, minDelayMs: 0 });
+  const cfg = { ...config, categories: [{ ...config.categories[0], grupo: { es: 'DG' }, sugerencias: { g1: { canal: 'sugerir', mensaje: 'Instrucciones' } } }] };
+  const run = () => runSync({ api, guildId: GUILD, config: cfg, guides: [guide()], state, siteUrl: 'https://x.test', saveState: () => {}, log: () => {} });
+  await run();
+  await run();
+  const names = mock.channels.filter((c) => c.type === 0).map((c) => c.name);
+  assert.deepEqual(names, ['g1', 'sugerir']);
+  const channel = mock.channels.find((c) => c.name === 'sugerir');
+  assert.equal(state.channels['sugerencias/g1'], channel.id);
+  assert.ok(BigInt(channel.permission_overwrites[0].allow) & (1n << 11n));
+  assert.equal([...mock.messages.values()].filter((m) => m.content === 'Instrucciones').length, 1);
+  close();
+});

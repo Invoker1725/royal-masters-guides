@@ -10,6 +10,11 @@ categories:
     names: { es: Dungeons, en: Dungeons, pt: Dungeons }
     # Cada guía tiene su propio canal (nombre = id de carpeta), dentro de la categoría `grupo` del idioma.
     grupo: { es: DG · Español, en: DG · English, pt: DG · Português }
+    # Canal donde el gremio escribe y aprueba datos del día. Se crea debajo del canal de la DG.
+    sugerencias:
+      royal-base:
+        canal: sugerir-craniummon
+        mensaje: "Escribe la sala donde está Craniummon hoy, con el formato x,y del mapa. Otra persona la confirma reaccionando con ✅. La web se actualiza en unos minutos y se reinicia a las 00:00 UTC."
     # Orden de progresión (ids de carpeta). Para reordenar, mueve una línea de sitio.
     order:
       - royal-base

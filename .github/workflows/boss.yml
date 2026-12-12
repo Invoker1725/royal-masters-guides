@@ -15,7 +15,6 @@ concurrency:
 
 jobs:
   boss:
-    if: vars.BOSS_CHANNEL_ID != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,10 +25,10 @@ jobs:
         run: node scripts/boss.mjs "$RUNNER_TEMP/jefe.json"
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-          BOSS_CHANNEL_ID: ${{ vars.BOSS_CHANNEL_ID }}
       # La web lee jefe.json de la rama `estado`, así no hace falta volver a publicar el sitio.
       - name: Save state
         run: |
+          [ -f "$RUNNER_TEMP/jefe.json" ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git fetch origin estado; then
