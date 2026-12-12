@@ -43,6 +43,12 @@ const t = UI[lang];
   .muted { color:var(--muted); font-size:.9rem; }
   .notice { background:#3a2f12; border:1px solid var(--accent); padding:.5rem .75rem; border-radius:.4rem; }
   img, table { max-width:100%; }
+  .map { margin:1.25rem 0; }
+  .map figcaption { font-weight:700; margin-bottom:.5rem; }
+  .map-frame { position:relative; max-width:60rem; }
+  .map-frame img { display:block; width:100%; height:auto; border-radius:.4rem; }
+  .map .dot { position:absolute; transform:translate(-50%,-50%); width:1.6rem; height:1.6rem; display:grid; place-items:center; border-radius:50%; background:#e5322d; color:#fff; border:2px solid #fff; box-shadow:0 0 0 2px #000, 0 2px 6px rgba(0,0,0,.6); font-size:.75rem; line-height:1; }
+  .map-legend { columns:2 16rem; padding-left:1.5rem; }
   pre { overflow-x:auto; background:var(--card); padding:.75rem; border-radius:.4rem; }
   table { border-collapse:collapse; display:block; overflow-x:auto; }
   th, td { border:1px solid var(--line); padding:.3rem .6rem; }
