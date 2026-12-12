@@ -21,5 +21,5 @@
 
 ## 4. Automatización
 - [x] 4.1 Workflow de GitHub Actions en push a `main`
-- [ ] 4.2 Guardar `DISCORD_TOKEN` como secreto y confirmar el estado de sync de vuelta al repositorio
-- [ ] 4.3 Prueba completa: editar una guía y verificar web y Discord
+- [x] 4.2 Guardar `DISCORD_TOKEN` como secreto y confirmar el estado de sync de vuelta al repositorio
+- [x] 4.3 Prueba completa: editar una guía y verificar web y Discord
