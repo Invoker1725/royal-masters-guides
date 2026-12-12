@@ -1,0 +1,45 @@
+name: Jefe del día
+
+on:
+  schedule:
+    # GitHub no garantiza la hora: puede retrasarse varios minutos.
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boss-state
+  cancel-in-progress: false
+
+jobs:
+  boss:
+    if: vars.BOSS_CHANNEL_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read approved room
+        run: node scripts/boss.mjs "$RUNNER_TEMP/jefe.json"
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          BOSS_CHANNEL_ID: ${{ vars.BOSS_CHANNEL_ID }}
+      # La web lee jefe.json de la rama `estado`, así no hace falta volver a publicar el sitio.
+      - name: Save state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch origin estado; then
+            git switch -c estado FETCH_HEAD
+          else
+            git switch --orphan estado
+          fi
+          cp "$RUNNER_TEMP/jefe.json" jefe.json
+          git add jefe.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update jefe.json"
+            git push origin estado
+          fi

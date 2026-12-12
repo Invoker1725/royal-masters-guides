@@ -7,7 +7,7 @@
                     "build":  "node scripts/validate.mjs \u0026\u0026 astro build",
                     "preview":  "astro preview",
                     "validate":  "node scripts/validate.mjs",
-                    "test":  "node --test test/sync.test.mjs test/maps.test.mjs test/maze.test.mjs",
+                    "test":  "node --test test/sync.test.mjs test/maps.test.mjs test/maze.test.mjs test/boss.test.mjs",
                     "sync":  "node scripts/sync.mjs"
                 },
     "dependencies":  {

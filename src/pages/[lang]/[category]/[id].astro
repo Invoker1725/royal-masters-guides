@@ -9,7 +9,11 @@ const { lang, category, id } = Astro.params;
 const guide = guidesFor(lang, category).find((g) => g.id === id);
 const t = UI[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const html = marked.parse(replaceMaps(guide.body, (m) => '\n\n' + mapHtml(m, base, lang) + '\n\n'));
+// Un título `### 🟡|🟣|🔵|⚪ ...` colorea el texto de su grupo de drops hasta el siguiente título.
+const TIERS = { '🟡': 'gold', '🟣': 'purple', '🔵': 'blue', '⚪': 'gray' };
+const html = marked
+  .parse(replaceMaps(guide.body, (m) => '\n\n' + mapHtml(m, base, lang) + '\n\n'))
+  .replace(/<h3>\s*(🟡|🟣|🔵|⚪)[\s\S]*?(?=<h[1-3]>|$)/g, (block, mark) => `<div class="drop-${TIERS[mark]}">${block}</div>`);
 ---
 <Base lang={lang} title={guide.title} switchPath={`${category}/${id}/`}>
   <h1>{guide.title}</h1>
