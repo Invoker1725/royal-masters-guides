@@ -15,11 +15,11 @@ categories:
       - water-space
       - darkness-dungeon-hard
       - baihumons-hideout
-      - spiral-mountain
-      - under-forest
-      - underground-passage-hard
       - xuanwumons-hideout
       - zhuqiaomons-hideout
+      - spiral-mountain
+      - underground-passage-hard
+      - under-forest
   - id: tierlist
     channel: tierlist
     names: { es: Tier List, en: Tier List, pt: Tier List }
