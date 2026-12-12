@@ -181,10 +181,11 @@ test('primera publicación respeta `order` y no el alfabético', async () => {
 test('markdown: tabla en bloque de código, imagen a URL, heading 4 a negrita, bloque de código largo partido', () => {
   const md = '#### Sub\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n![mapa](img/m.png)\n\n```\n' + 'linea\n'.repeat(500) + '```';
   const out = toMessages(md, { title: 'T', updated: '2026-01-01', link: 'https://x/y/', siteUrl: 'https://x.test/site' });
-  const all = out.join('\n');
+  const all = out.map((m) => m.content ?? m).join('\n');
   assert.ok(all.includes('**Sub**'));
   assert.ok(all.includes('```\n| a | b |'));
-  assert.ok(all.includes('mapa: https://x.test/site/img/m.png'));
-  assert.ok(out.every((m) => m.length <= 2000));
-  for (const m of out) assert.equal((m.match(/```/g) || []).length % 2, 0, 'fences balanceadas');
+  assert.deepEqual(out.filter((m) => m.image).map((m) => m.image), ['https://x.test/site/img/m.png']);
+  const texts = out.map((m) => m.content ?? m);
+  assert.ok(texts.every((m) => m.length <= 2000));
+  for (const m of texts) assert.equal((m.match(/```/g) || []).length % 2, 0, 'fences balanceadas');
 });

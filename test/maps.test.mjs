@@ -43,7 +43,7 @@ test('sin calibración: puntos en píxeles de la imagen, sin coordenadas en leye
   const html = mapHtml(m);
   assert.ok(html.includes('<li>Meta</li>'));
   assert.ok(!html.includes('undefined'));
-  assert.equal(mapText(m, { siteUrl: 'https://x.test' }), '**Arena**: https://x.test/img/m.png\n1. Meta');
+  assert.equal(mapText(m, { siteUrl: 'https://x.test' }), '**Arena**\n[[img:https://x.test/img/m.png]]\n1. Meta');
 });
 
 test('sin calibración: `pos` falla con mensaje claro, y `px` fuera de la imagen también', () => {
@@ -90,7 +90,7 @@ test('HTML: un punto numerado y una entrada de leyenda por punto, con escape', (
 
 test('Discord: el mensaje lista los puntos y no contiene el YAML', () => {
   const md = 'Texto previo\n\n```mapa\n' + yamlMap('puntos:\n  - { pos: [10, 25], texto: Jefe }\n  - { pos: [60, 25], texto: Cofre }') + '\n```\n\nTexto final';
-  const out = toMessages(md, { title: 'G', updated: '2026-01-01', link: 'https://x/g/', siteUrl: 'https://x.test/site', publicDir }).join('\n');
+  const out = toMessages(md, { title: 'G', updated: '2026-01-01', link: 'https://x/g/', siteUrl: 'https://x.test/site', publicDir }).map((m) => (m.image ? `${m.content}\n${m.image}` : m)).join('\n');
   assert.ok(out.includes('1. Jefe (10, 25)'));
   assert.ok(out.includes('2. Cofre (60, 25)'));
   assert.ok(out.includes('https://x.test/site/img/m.png'));
@@ -101,5 +101,5 @@ test('Discord: el mensaje lista los puntos y no contiene el YAML', () => {
 test('replaceMaps ignora texto sin bloques y mapText sin puntos solo da el enlace', () => {
   assert.equal(replaceMaps('hola', () => 'x', opts), 'hola');
   const m = parseMap(yamlMap(), opts);
-  assert.equal(mapText(m, { siteUrl: 'https://x.test' }), '**Piso 1**: https://x.test/img/m.png');
+  assert.equal(mapText(m, { siteUrl: 'https://x.test' }), '**Piso 1**\n[[img:https://x.test/img/m.png]]');
 });

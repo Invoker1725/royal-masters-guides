@@ -132,10 +132,10 @@ test('HTML: localizador con textos por idioma, sin líneas en blanco (para no ro
 
 test('Discord: lista de puntos y enlace, sin YAML ni SVG', () => {
   const md = 'Antes\n\n```laberinto\ndatos: royal-base-1f\ntitulo: Royal Base 1F\npuntos:\n  - { pos: [335, 150], texto: Omegamon }\n```\n\nDespués';
-  const out = toMessages(md, { title: 'G', updated: '2026-01-01', link: 'https://x.test/g/', siteUrl: 'https://x.test' }).join('\n');
-  assert.ok(out.includes('**Royal Base 1F**: https://x.test/g/'));
+  const out = toMessages(md, { title: 'G', updated: '2026-01-01', link: 'https://x.test/g/', siteUrl: 'https://x.test' }).map((m) => (m.image ? `${m.content}\n${m.image}` : m)).join('\n');
+  assert.ok(out.includes('**Royal Base 1F**\nhttps://x.test/img/maps/royal-base-1f.png'));
   assert.ok(out.includes('1. Omegamon (335, 150)'));
   assert.ok(!out.includes('datos:') && !out.includes('<svg'));
   assert.ok(out.includes('Antes') && out.includes('Después'));
-  assert.equal(mazeText(parseMaze({ datos: 'royal-base-1f' }), { link: 'L' }), '**Mapa**: L');
+  assert.equal(mazeText(parseMaze({ datos: 'royal-base-1f' }), { siteUrl: 'S', link: 'L' }), '**Mapa**\n[[img:S/img/maps/royal-base-1f.png]]\n[📍 Localizador en la web](<L>)');
 });
