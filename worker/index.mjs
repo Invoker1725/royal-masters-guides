@@ -1,11 +1,35 @@
-// Cloudflare Worker: recibe la sala sugerida desde la web y la publica en el canal de sugerencias.
-// La URL del webhook es un secreto del Worker (`wrangler secret put WEBHOOK_URL`), nunca va en el repo.
+// Cloudflare Worker de la sala de Craniummon.
+//  POST: publica en el canal de sugerencias la sala elegida en la web.
+//  GET: devuelve la sala confirmada hoy con ✅ en ese canal.
+// WEBHOOK_URL y DISCORD_TOKEN son secretos del Worker (`wrangler secret put`), nunca van en el repo.
 import map from '../data/maps/royal-base-2f.json' with { type: 'json' };
+import { pickApproved, utcDay } from '../lib/boss.mjs';
 
 const ROOMS = new Set(map.salas.map((s) => `${s.x},${s.y}`));
 const WAIT_MS = 30_000;
 // Freno por IP. Vive en memoria de cada instancia: reduce repeticiones, no es un límite estricto.
 const last = new Map();
+// Respuesta de Discord en memoria, para no consultarlo en cada visita.
+const CACHE_MS = 30_000;
+let cache = null;
+
+async function readState(env) {
+  const now = Date.now();
+  if (cache && now - cache.at < CACHE_MS && cache.state.fecha === utcDay(now)) return cache.state;
+  const res = await fetch(`https://discord.com/api/v10/channels/${env.CHANNEL_ID}/messages?limit=100`, {
+    headers: {
+      Authorization: `Bot ${env.DISCORD_TOKEN}`,
+      'User-Agent': 'DiscordBot (https://github.com/Invoker1725/royal-masters-guides, 1.0)',
+    },
+  });
+  if (!res.ok) {
+    // Si Discord falla o limita, sirve lo último leído hoy.
+    if (cache?.state.fecha === utcDay(now)) return cache.state;
+    return null;
+  }
+  cache = { at: now, state: pickApproved(await res.json(), [...ROOMS], new Date(now)) };
+  return cache.state;
+}
 
 export default {
   async fetch(request, env) {
@@ -13,13 +37,17 @@ export default {
     const allowed = String(env.ORIGINS).split(',').includes(origin);
     const headers = {
       'Access-Control-Allow-Origin': allowed ? origin : 'null',
-      'Access-Control-Allow-Methods': 'POST',
+      'Access-Control-Allow-Methods': 'GET, POST',
       'Access-Control-Allow-Headers': 'Content-Type',
       Vary: 'Origin',
     };
     const reply = (status) => new Response(null, { status, headers });
 
     if (request.method === 'OPTIONS') return reply(204);
+    if (request.method === 'GET') {
+      const state = await readState(env);
+      return state ? Response.json(state, { headers: { ...headers, 'Cache-Control': 'no-store' } }) : reply(502);
+    }
     if (request.method !== 'POST') return reply(405);
     if (!allowed) return reply(403);
 

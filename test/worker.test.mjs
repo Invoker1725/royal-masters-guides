@@ -22,3 +22,17 @@ test('worker: solo publica salas del mapa, desde la web y sin repetir seguido', 
   assert.deepEqual(sent[0].allowed_mentions, { parse: [] });
   assert.equal(parseRoom(sent[0].content, ['18,187']), '18,187', 'boss.mjs debe poder leer el mensaje');
 });
+
+test('worker: GET devuelve la sala confirmada hoy y la guarda en memoria', async (t) => {
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++;
+    return Response.json([{ content: '**18,187** sugerida', timestamp: new Date().toISOString(), reactions: [{ emoji: { name: '✅' }, count: 1 }] }]);
+  });
+  const get = () => worker.fetch(new Request('https://w.test', { headers: { Origin: 'https://ok.test' } }), env);
+  const res = await get();
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'https://ok.test');
+  assert.equal((await res.json()).sala, '18,187');
+  await get();
+  assert.equal(calls, 1);
+});

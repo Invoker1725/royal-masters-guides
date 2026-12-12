@@ -3,5 +3,7 @@ main = "index.mjs"
 compatibility_date = "2026-12-01"
 
 [vars]
+# Canal #sugerir-craniummon (el mismo de sync-state.json). No es secreto.
+CHANNEL_ID = "1581403401462222850"
 # Orígenes desde los que la web puede sugerir (el segundo es la vista previa local).
 ORIGINS = "https://invoker1725.github.io,http://localhost:4321"

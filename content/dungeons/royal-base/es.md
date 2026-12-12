@@ -83,7 +83,7 @@ localizador: false
 jefe_movil:
   nombre: Craniummon
   icono: /img/royal-base/craniummon.png
-  estado: https://raw.githubusercontent.com/Invoker1725/royal-masters-guides/estado/jefe.json
+  estado: https://royal-masters-jefe.darkinvo1725.workers.dev
   sugerir: https://royal-masters-jefe.darkinvo1725.workers.dev
 puntos: []
 ```
