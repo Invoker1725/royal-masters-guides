@@ -12,14 +12,14 @@
 - [ ] 2.5 Desplegar en Cloudflare Pages o GitHub Pages
 
 ## 3. Discord
-- [ ] 3.1 Crear aplicación y bot en el portal de Discord, invitarlo con permisos mínimos
-- [ ] 3.2 Crear servidor Royal Masters
-- [ ] 3.3 Crear categorías de canales por idioma y canales de solo lectura automáticamente
-- [ ] 3.4 Convertidor Markdown a mensajes de máximo 2000 caracteres
-- [ ] 3.5 Script de sincronización con `sync-state.json`, hash, reintentos y recuperación de 404
-- [ ] 3.6 Borrado de guías retiradas
+- [x] 3.1 Crear aplicación y bot en el portal de Discord, invitarlo con permisos mínimos
+- [x] 3.2 Crear servidor Royal Masters
+- [x] 3.3 Crear categorías de canales por idioma y canales de solo lectura automáticamente
+- [x] 3.4 Convertidor Markdown a mensajes de máximo 2000 caracteres
+- [x] 3.5 Script de sincronización con `sync-state.json`, hash, reintentos y recuperación de 404
+- [x] 3.6 Borrado de guías retiradas
 
 ## 4. Automatización
-- [ ] 4.1 Workflow de GitHub Actions en push a `main`
+- [x] 4.1 Workflow de GitHub Actions en push a `main`
 - [ ] 4.2 Guardar `DISCORD_TOKEN` como secreto y confirmar el estado de sync de vuelta al repositorio
 - [ ] 4.3 Prueba completa: editar una guía y verificar web y Discord

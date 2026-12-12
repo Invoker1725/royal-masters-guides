@@ -17,3 +17,8 @@ categories:
   - id: digimones
     channel: digimones
     names: { es: Digimones, en: Digimon, pt: Digimons }
+
+# IDs públicos (no son secretos). El token va solo en DISCORD_TOKEN.
+discord:
+  guildId: "1581353909853618402"
+  siteUrl: "https://invoker1725.github.io/royal-masters-guides"
