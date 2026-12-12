@@ -74,6 +74,8 @@ El piso 2 desevolucionara a tu digimon, debes eliminar cada uno de los cubos par
 
 **Mecanica:** Debes moverte entre las salas y llegar al jefe final, IMPORTANTE existe el jefe secreto Craniummon y dropea el mejor objeto de la DG Digimental of Pride, el Craniummon cambia de posicion cada día
 
+Si ves que Craniummon no está en el lugar, actualízalo [dando click aquí](https://discord.com/channels/1581353909853618402/1581403401462222850).
+
 ```laberinto
 datos: royal-base-2f
 titulo: Royal Base 2F
