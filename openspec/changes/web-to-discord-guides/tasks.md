@@ -23,3 +23,6 @@
 - [x] 4.1 Workflow de GitHub Actions en push a `main`
 - [x] 4.2 Guardar `DISCORD_TOKEN` como secreto y confirmar el estado de sync de vuelta al repositorio
 - [x] 4.3 Prueba completa: editar una guía y verificar web y Discord
+
+## 5. Orden de guías
+- [x] 5.1 Lista `order` por categoría en `categories.yaml`, usada por el sitio y por la primera publicación en Discord

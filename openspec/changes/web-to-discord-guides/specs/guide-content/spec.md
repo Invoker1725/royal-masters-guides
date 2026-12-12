@@ -39,3 +39,14 @@ Las categorías SHALL declararse en `categories.yaml` con `id`, nombre por idiom
 #### Scenario: Categoría no declarada
 - **WHEN** una guía usa una categoría ausente de `categories.yaml`
 - **THEN** la validación falla
+
+### Requirement: Orden de progresión por categoría
+Una categoría PUEDE declarar una lista `order` de ids de guía en `categories.yaml`. El orden SHALL ser el mismo en todos los idiomas. Las guías que no estén en la lista SHALL ir al final, ordenadas por título.
+
+#### Scenario: Reordenar
+- **WHEN** se mueve un id de posición en la lista `order`
+- **THEN** el índice del sitio refleja el nuevo orden en es, en y pt
+
+#### Scenario: Guía fuera de la lista
+- **WHEN** existe una guía que no está en `order`
+- **THEN** la validación avisa y la guía se muestra al final

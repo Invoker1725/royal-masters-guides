@@ -8,6 +8,18 @@ categories:
   - id: dungeons
     channel: dungeons
     names: { es: Dungeons, en: Dungeons, pt: Dungeons }
+    # Orden de progresión (ids de carpeta). Para reordenar, mueve una línea de sitio.
+    order:
+      - royal-base
+      - labyrinth-hard
+      - water-space
+      - darkness-dungeon-hard
+      - baihumons-hideout
+      - spiral-mountain
+      - under-forest
+      - underground-passage-hard
+      - xuanwumons-hideout
+      - zhuqiaomons-hideout
   - id: tierlist
     channel: tierlist
     names: { es: Tier List, en: Tier List, pt: Tier List }

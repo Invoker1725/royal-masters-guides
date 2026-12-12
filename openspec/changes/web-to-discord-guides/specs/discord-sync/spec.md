@@ -53,3 +53,10 @@ El token del bot SHALL leerse solo de variables de entorno.
 - **WHEN** falta `DISCORD_TOKEN`
 - **THEN** la sincronización termina con error claro y no hace peticiones
 
+
+### Requirement: Orden de la primera publicación
+El sistema SHALL publicar las guías nuevas en el orden de `order` de su categoría.
+
+#### Scenario: Primera sincronización
+- **WHEN** se sincronizan guías nuevas con `order` definido
+- **THEN** los mensajes aparecen en el canal en ese orden

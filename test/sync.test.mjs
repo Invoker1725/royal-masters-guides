@@ -165,6 +165,19 @@ test('reejecutar adopta canales existentes y no los duplica', async () => {
   close();
 });
 
+test('primera publicación respeta `order` y no el alfabético', async () => {
+  const { mock, run, close } = await setup();
+  await run([
+    guide({ id: 'a', title: 'A última', order: 3 }),
+    guide({ id: 'b', title: 'B primera', order: 1 }),
+    guide({ id: 'c', title: 'C segunda', order: 2 }),
+    guide({ id: 'd', title: 'D sin order' }),
+  ]);
+  const titles = [...mock.messages.values()].map((m) => m.content.split('\n')[0]);
+  assert.deepEqual(titles, ['# B primera', '# C segunda', '# A última', '# D sin order']);
+  close();
+});
+
 test('markdown: tabla en bloque de código, imagen a URL, heading 4 a negrita, bloque de código largo partido', () => {
   const md = '#### Sub\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n![mapa](img/m.png)\n\n```\n' + 'linea\n'.repeat(500) + '```';
   const out = toMessages(md, { title: 'T', updated: '2026-01-01', link: 'https://x/y/', siteUrl: 'https://x.test/site' });
