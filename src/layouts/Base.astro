@@ -49,6 +49,19 @@ const t = UI[lang];
   .map-frame img { display:block; width:100%; height:auto; border-radius:.4rem; }
   .map .dot { position:absolute; transform:translate(-50%,-50%); width:1.6rem; height:1.6rem; display:grid; place-items:center; border-radius:50%; background:#e5322d; color:#fff; border:2px solid #fff; box-shadow:0 0 0 2px #000, 0 2px 6px rgba(0,0,0,.6); font-size:.75rem; line-height:1; }
   .map-legend { columns:2 16rem; padding-left:1.5rem; }
+  .maze { margin:1.25rem 0; }
+  .maze figcaption { font-weight:700; margin-bottom:.5rem; }
+  .mz-form { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+  .mz-form label { display:flex; align-items:center; gap:.4rem; }
+  .mz-form input { width:5.5rem; padding:.35rem .5rem; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:.35rem; font:inherit; }
+  .mz-form input:focus { outline:2px solid var(--accent); }
+  .mz-msg { min-height:1.5em; margin:.4rem 0 .6rem; }
+  .mz-svg { display:block; width:100%; max-width:44rem; height:auto; }
+  .mz-ax { fill:#8ea3b8; font:14px system-ui,sans-serif; }
+  .mz-zone { font:700 18px system-ui,sans-serif; letter-spacing:.16em; }
+  .mz-n { fill:#fff; font:700 14px system-ui,sans-serif; }
+  .mz-ring { animation:mzpulse 1.2s ease-in-out infinite; }
+  @keyframes mzpulse { 0%,100% { opacity:.55; } 50% { opacity:1; } }
   pre { overflow-x:auto; background:var(--card); padding:.75rem; border-radius:.4rem; }
   table { border-collapse:collapse; display:block; overflow-x:auto; }
   th, td { border:1px solid var(--line); padding:.3rem .6rem; }

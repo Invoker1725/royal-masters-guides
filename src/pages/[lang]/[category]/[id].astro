@@ -9,7 +9,7 @@ const { lang, category, id } = Astro.params;
 const guide = guidesFor(lang, category).find((g) => g.id === id);
 const t = UI[lang];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const html = marked.parse(replaceMaps(guide.body, (m) => '\n\n' + mapHtml(m, base) + '\n\n'));
+const html = marked.parse(replaceMaps(guide.body, (m) => '\n\n' + mapHtml(m, base, lang) + '\n\n'));
 ---
 <Base lang={lang} title={guide.title} switchPath={`${category}/${id}/`}>
   <h1>{guide.title}</h1>

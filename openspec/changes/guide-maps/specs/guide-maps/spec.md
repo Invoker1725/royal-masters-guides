@@ -39,3 +39,38 @@ La sincronización SHALL publicar el mapa como título, enlace a la imagen y la 
 #### Scenario: Mensaje de Discord
 - **WHEN** una guía contiene un mapa con puntos
 - **THEN** el mensaje incluye la lista de puntos y no incluye el bloque YAML
+### Requirement: Mapa vectorial con localizador
+Una guía SHALL poder incluir un bloque ` ```laberinto ` con `datos` (id de un archivo en `data/maps/`), `titulo` opcional y `puntos` opcionales. El sitio SHALL dibujar el mapa en SVG con los nodos, las aristas, la ruta de cada zona con su color y las coordenadas en los ejes.
+
+#### Scenario: Mapa de datos inexistente
+- **WHEN** `datos` no corresponde a un archivo de `data/maps/`
+- **THEN** la validación falla e indica el archivo de la guía
+
+#### Scenario: Punto fuera del mapa
+- **WHEN** una `pos` cae fuera de los límites del mapa
+- **THEN** la validación falla e indica los límites
+
+### Requirement: Localizador de posición
+El mapa vectorial SHALL incluir campos X e Y. Al escribir coordenadas de juego dentro de los límites, el sitio SHALL marcar la posición en el mapa y SHALL indicar el nodo más cercano y su tipo. Fuera de los límites SHALL indicar que está fuera del mapa. Los parámetros `?x=` y `?y=` de la URL SHALL rellenar los campos.
+
+#### Scenario: Posición válida
+- **WHEN** el jugador escribe X 32 e Y 100 en Royal Base 1F
+- **THEN** el marcador aparece en esa posición y el mensaje indica el nodo (35, 100) de la ruta
+
+#### Scenario: Fuera del mapa
+- **WHEN** el jugador escribe X 5 e Y 100
+- **THEN** no hay marcador y se muestra el aviso de fuera del mapa
+
+### Requirement: Textos del localizador por idioma
+Las etiquetas y mensajes del localizador SHALL mostrarse en español, inglés o portugués según el idioma de la página.
+
+#### Scenario: Página en inglés
+- **WHEN** la guía se muestra en inglés
+- **THEN** la ayuda del localizador está en inglés
+
+### Requirement: Datos del mapa coherentes
+El mapa de Royal Base 1F SHALL tener 192 nodos, 4 nodos especiales y una ruta que sea un único árbol conectado cuyos extremos son los 4 nodos especiales y que se une en el nodo central.
+
+#### Scenario: Prueba de integridad
+- **WHEN** se ejecutan las pruebas
+- **THEN** los datos cumplen esa estructura

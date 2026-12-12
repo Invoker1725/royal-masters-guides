@@ -7,3 +7,12 @@
 
 ## 2. Contenido
 - [ ] 2.1 Guía Royal Base (es) con mapa del piso 1
+- [ ] 2.2 Mapas de los pisos 2 y 3
+- [ ] 2.3 Traducciones en y pt
+
+## 3. Mapa vectorial y localizador
+- [x] 3.1 Extractor de estructura de mapa a partir de imagen (`scripts/extract-maze.mjs`)
+- [x] 3.2 Datos de Royal Base 1F (`data/maps/royal-base-1f.json`)
+- [x] 3.3 Render SVG, localizador X/Y y textos es/en/pt
+- [x] 3.4 Texto de Discord para el bloque `laberinto`
+- [x] 3.5 Pruebas de datos, localizador, SVG y Discord
