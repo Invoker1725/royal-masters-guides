@@ -3,7 +3,7 @@
 //  GET: devuelve la sala confirmada hoy con ✅ en ese canal.
 // WEBHOOK_URL y DISCORD_TOKEN son secretos del Worker (`wrangler secret put`), nunca van en el repo.
 import map from '../data/maps/royal-base-2f.json' with { type: 'json' };
-import { pickApproved, utcDay } from '../lib/boss.mjs';
+import { APPROVE, pickApproved, utcDay } from '../lib/boss.mjs';
 
 const ROOMS = new Set(map.salas.map((s) => `${s.x},${s.y}`));
 const WAIT_MS = 30_000;
@@ -27,7 +27,14 @@ async function readState(env) {
     if (cache?.state.fecha === utcDay(now)) return cache.state;
     return null;
   }
-  cache = { at: now, state: pickApproved(await res.json(), [...ROOMS], new Date(now)) };
+  const messages = await res.json();
+  // Conteos para diagnosticar (`?diag`): sin textos ni nombres.
+  const diag = {
+    mensajes: messages.length,
+    conTexto: messages.filter((m) => m.content).length,
+    conCheck: messages.filter((m) => m.reactions?.some((r) => r.emoji.name === APPROVE)).length,
+  };
+  cache = { at: now, diag, state: pickApproved(messages, [...ROOMS], new Date(now)) };
   return cache.state;
 }
 
@@ -46,7 +53,8 @@ export default {
     if (request.method === 'OPTIONS') return reply(204);
     if (request.method === 'GET') {
       const state = await readState(env);
-      return state ? Response.json(state, { headers: { ...headers, 'Cache-Control': 'no-store' } }) : reply(502);
+      const body = new URL(request.url).searchParams.has('diag') ? { ...state, ...cache?.diag } : state;
+      return state ? Response.json(body, { headers: { ...headers, 'Cache-Control': 'no-store' } }) : reply(502);
     }
     if (request.method !== 'POST') return reply(405);
     if (!allowed) return reply(403);

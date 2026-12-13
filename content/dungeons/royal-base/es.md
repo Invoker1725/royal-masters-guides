@@ -122,36 +122,110 @@ puntos: []
 
 ## Recompensas
 
+La tienda de la DG canjea **Death-X-mon's Essence** por los objetos de la imagen. Son canjes, no drops; los drops de la DG están debajo.
+
+```mapa
+imagen: /img/royal-base/shop.png
+titulo: Tienda de Royal Base
+alt: Lista de canje de la tienda de Royal Base, con el precio en esencias
+puntos: []
+```
+
 ### 🟡 Muy importante
 
-- **Digimentals:** Digimental of Pride
-- **Evolución:** Omegamon X Card 
-- **Otros:** Key - Omega
+- **Digimental of Pride** (400 Death-X-mon's Essence en la tienda)
+- **Omegamon X Card**
+- **Key - Omega**
 
 ### 🟣 Importante
 
-- **Crests y esencia:** Shiny Alphamon's Crest +1, Shiny Dynasmon's Crest +1, Shiny Lord Knightmon's Crest +1, Shiny Magnamon's Crest +1, Shiny Omegamon's Crest +1, Death-X-mon's Essence
-- **Otros:** Black Digitron, Raincoat (Male/Female) Set [7 Days]
+- **Shiny Alphamon's Crest +1**
+- **Shiny Dynasmon's Crest +1**
+- **Shiny Lord Knightmon's Crest +1**
+- **Shiny Magnamon's Crest +1**
+- **Shiny Omegamon's Crest +1**
+- **Death-X-mon's Essence**
+- **Black Digitron**
+- **Raincoat (Male/Female) Set [7 Days]**
 
 ### 🔵 Útil
 
-- **Cupones:** 500 Million BIT Coupon, 1 Billion BIT Coupon, 2 Billion BIT Coupon
-- **Títulos:** All Master of Royal Base [Title], Master of Royal Base 2F [Title], Master of Royal Base 3F [Title], [Title] Item Box, [Title] Item Box (Premium)
-- **Accesorios Yggdrasil:** Gorgeous Yggdrasil Earrings, Gorgeous Yggdrasil Necklace, Gorgeous Yggdrasil Ring
-- **Experiencia:** EXP Scroll (High Class), EXP Scroll (Normal)
-- **Consumibles:** Carrot Juice, Red Bean Shaved Ice, Steamed Bun, Strawberry Flavored Candy
-- **Otros:** Digimon Depository Expansion +1, Force Set, Imperfect Spirit, Special Taming Net
-- **DigiMemory y Digicode:** Digicode (H)
+- **500 Million BIT Coupon**
+- **1 Billion BIT Coupon**
+- **2 Billion BIT Coupon**
+- **All Master of Royal Base [Title]**
+- **Master of Royal Base 2F [Title]**
+- **Master of Royal Base 3F [Title]**
+- **[Title] Item Box**
+- **[Title] Item Box (Premium)**
+- **Gorgeous Yggdrasil Earrings**
+- **Gorgeous Yggdrasil Necklace**
+- **Gorgeous Yggdrasil Ring**
+- **EXP Scroll (High Class)**
+- **EXP Scroll (Normal)**
+- **Carrot Juice**
+- **Red Bean Shaved Ice**
+- **Steamed Bun**
+- **Strawberry Flavored Candy**
+- **Digimon Depository Expansion +1**
+- **Force Set**
+- **Imperfect Spirit**
+- **Special Taming Net**
+- **Digicode (H)**
 
 ### ⚪ Otros drops
 
-- **Accesorios de Royal Knights:** Alphamon's Earrings, Alphamon's Necklace, Alphamon's Ring, Dynasmon's Earrings, Dynasmon's Necklace, Dynasmon's Ring, Lord Knightmon's Earrings, Lord Knightmon's Necklace, Lord Knightmon's Ring, Magnamon's Earrings, Magnamon's Necklace, Magnamon's Ring, Omegamon's Earrings, Omegamon's Necklace, Omegamon's Ring
-- **Accesorios Yggdrasil:** Rusty Yggdrasil Earrings, Rusty Yggdrasil Necklace, Rusty Yggdrasil Ring, Shimmering Yggdrasil Earrings, Shimmering Yggdrasil Necklace, Shimmering Yggdrasil Ring
-- **Digimentals:** Blue Data Digimental, Blue Vaccine Digimental, Blue Virus Digimental, Gold Data Digimental, Gold Vaccine Digimental, Gold Virus Digimental, Green Data Digimental, Green Vaccine Digimental, Green Virus Digimental, Red Data Digimental, Red Vaccine Digimental, Red Virus Digimental
-- **DigiMemory y Digicode:** DigiMemory (B), DigiMemory (E), DigiMemory (H), DigiMemory (L), DigiMemory (V)
-- **Disks:** Disk of Agility, Disk of Constitution, Disk of Intelligence, Disk of Strength
-- **Cápsulas:** Characteristic Capsule No. 1 (Assist), Characteristic Capsule No. 1 (Attack), Characteristic Capsule No. 1 (Defense)
-- **Evolución:** Craniummon Evolution Card 1, Omegamon Evolution Card 1, Evolution Card Box (Premium), Evolution Card Box (Premium) - Da., Evolution Card Box (Premium) - Va., Evolution Card Box (Premium) - Vi.
+- **Alphamon's Earrings**
+- **Alphamon's Necklace**
+- **Alphamon's Ring**
+- **Dynasmon's Earrings**
+- **Dynasmon's Necklace**
+- **Dynasmon's Ring**
+- **Lord Knightmon's Earrings**
+- **Lord Knightmon's Necklace**
+- **Lord Knightmon's Ring**
+- **Magnamon's Earrings**
+- **Magnamon's Necklace**
+- **Magnamon's Ring**
+- **Omegamon's Earrings**
+- **Omegamon's Necklace**
+- **Omegamon's Ring**
+- **Rusty Yggdrasil Earrings**
+- **Rusty Yggdrasil Necklace**
+- **Rusty Yggdrasil Ring**
+- **Shimmering Yggdrasil Earrings**
+- **Shimmering Yggdrasil Necklace**
+- **Shimmering Yggdrasil Ring**
+- **Blue Data Digimental**
+- **Blue Vaccine Digimental**
+- **Blue Virus Digimental**
+- **Gold Data Digimental**
+- **Gold Vaccine Digimental**
+- **Gold Virus Digimental**
+- **Green Data Digimental**
+- **Green Vaccine Digimental**
+- **Green Virus Digimental**
+- **Red Data Digimental**
+- **Red Vaccine Digimental**
+- **Red Virus Digimental**
+- **DigiMemory (B)**
+- **DigiMemory (E)**
+- **DigiMemory (H)**
+- **DigiMemory (L)**
+- **DigiMemory (V)**
+- **Disk of Agility**
+- **Disk of Constitution**
+- **Disk of Intelligence**
+- **Disk of Strength**
+- **Characteristic Capsule No. 1 (Assist)**
+- **Characteristic Capsule No. 1 (Attack)**
+- **Characteristic Capsule No. 1 (Defense)**
+- **Craniummon Evolution Card 1**
+- **Omegamon Evolution Card 1**
+- **Evolution Card Box (Premium)**
+- **Evolution Card Box (Premium) - Da.**
+- **Evolution Card Box (Premium) - Va.**
+- **Evolution Card Box (Premium) - Vi.**
 
 ## Créditos
 
