@@ -132,6 +132,8 @@ Drops al azar de el jefe:
 - **EXP Scroll (Normal)**: +10% EXP al Digimon líder, hasta Lv.130.
 - **EXP Scroll (High Class)**: +20% EXP al Digimon líder, hasta Lv.130.
 - **[Title] Item Box (Premium)**: título al azar.
+- **[Title] Item Box**
+- **Strawberry Flavored Candy**
 
 ### ⚪ Otros drops
 
@@ -150,11 +152,8 @@ Drops al azar de el jefe:
 - **Carrot Juice**
 - **Red Bean Shaved Ice**
 - **Steamed Bun**
-- **Strawberry Flavored Candy**
 - **[Tamer Title] Greedy**
-- **[Title] Item Box**
 
 ## Créditos
 
-- Mistsurugi
-- Mapa y captura de la cacería de 3F: [Helper · Digimon RPG](https://digimonrpghelper.com/#/guides/dungeons/1).
+- Gremio Royal Masters
