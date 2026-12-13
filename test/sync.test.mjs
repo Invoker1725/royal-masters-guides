@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { Discord } from '../lib/discord.mjs';
 import { runSync, emptyState } from '../lib/sync.mjs';
 import { toMessages } from '../lib/markdown.mjs';
@@ -220,4 +223,15 @@ test('canal de sugerencias: se crea tras el de la DG, permite escribir y publica
   assert.ok(BigInt(channel.permission_overwrites[0].allow) & (1n << 11n));
   assert.equal([...mock.messages.values()].filter((m) => m.content === 'Instrucciones').length, 1);
   close();
+});
+
+test('toMessages: la imagen local lleva la huella del archivo y cambia al reemplazarla', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'img-'));
+  const url = () => toMessages('![m](img/m.png)', { title: 'T', updated: '2026-01-01', link: 'https://x/y/', siteUrl: 'https://x.test/site', publicDir: dir }).find((m) => m.image).image;
+  fs.mkdirSync(path.join(dir, 'img'));
+  fs.writeFileSync(path.join(dir, 'img', 'm.png'), 'uno');
+  const antes = url();
+  assert.match(antes, /^https:\/\/x\.test\/site\/img\/m\.png\?v=[0-9a-f]{8}$/);
+  fs.writeFileSync(path.join(dir, 'img', 'm.png'), 'dos');
+  assert.notEqual(url(), antes);
 });
