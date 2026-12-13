@@ -1,0 +1,105 @@
+---
+// Lista de seals del juego. Cada jugador marca las que tiene; se guarda solo en su navegador.
+import Base from '../../layouts/Base.astro';
+import { langs } from '../../../lib/site.mjs';
+import seals from '../../../data/seals.json';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const { lang } = Astro.params;
+const t = {
+  es: { intro: 'Marca las seals que ya tienes. Se guardan en este navegador: no se comparten ni pasan a otro equipo.', search: 'Buscar Digimon o lugar', missing: 'Solo las que me faltan', have: 'Tienes', of: 'de', empty: 'Por completar.', none: 'Nada coincide con la búsqueda.', off: 'Este navegador no permite guardar: las marcas se perderán al cerrar la página.' },
+  en: { intro: 'Check the seals you already have. They are saved in this browser only: they are not shared or moved to another device.', search: 'Search Digimon or place', missing: 'Only missing ones', have: 'You have', of: 'of', empty: 'To be completed.', none: 'Nothing matches your search.', off: 'This browser does not allow saving: your checks will be lost when you close the page.' },
+  pt: { intro: 'Marque as seals que você já tem. Elas ficam salvas neste navegador: não são compartilhadas nem passam para outro aparelho.', search: 'Buscar Digimon ou lugar', missing: 'Só as que faltam', have: 'Você tem', of: 'de', empty: 'A completar.', none: 'Nada corresponde à busca.', off: 'Este navegador não permite salvar: as marcações serão perdidas ao fechar a página.' },
+}[lang];
+---
+<Base lang={lang} title="Seals" switchPath="seals/">
+  <h1>Seals</h1>
+  <p>{t.intro}</p>
+  <p class="notice" id="seals-off" hidden>{t.off}</p>
+  <div class="seals-bar">
+    <input type="search" id="seals-q" placeholder={t.search} aria-label={t.search} />
+    <label><input type="checkbox" id="seals-missing" /> {t.missing}</label>
+    <strong aria-live="polite">{t.have} <span id="seals-n">0</span> {t.of} {seals.length}</strong>
+  </div>
+  <p class="muted" id="seals-none" hidden>{t.none}</p>
+  <ul class="seals">
+    {seals.map((s) => (
+      <li>
+        <label>
+          <input type="checkbox" value={s.nombre} />
+          <span>
+            <strong>{s.nombre}</strong>
+            {s.donde.length
+              ? s.donde.map((d) => <span class="seal-place">{d}</span>)
+              : <span class="seal-place muted">{t.empty}</span>}
+          </span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .seals-bar { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.25rem; position:sticky; top:0; padding:.6rem 0; background:var(--bg); }
+  .seals-bar input[type='search'] { flex:1 1 14rem; padding:.4rem .6rem; background:var(--card); color:var(--fg); border:1px solid var(--line); border-radius:.35rem; font:inherit; }
+  .seals { list-style:none; padding:0; display:grid; gap:.5rem; }
+  .seals li[hidden] { display:none; }
+  .seals label { display:flex; gap:.75rem; padding:.6rem .75rem; background:var(--card); border:1px solid var(--line); border-radius:.5rem; cursor:pointer; }
+  .seals label:has(input:checked) { border-color:var(--accent); }
+  .seals input { width:1.2rem; height:1.2rem; margin-top:.15rem; flex:none; accent-color:var(--accent); }
+  .seal-place { display:block; font-size:.9rem; }
+</style>
+
+<script>
+  // Se guardan los nombres, no las posiciones: así agregar o reordenar seals no mezcla las marcas.
+  const KEY = 'royal-masters:seals';
+  const items = [...document.querySelectorAll<HTMLLIElement>('.seals li')];
+  const boxes = items.map((li) => li.querySelector('input')!);
+  const q = document.querySelector<HTMLInputElement>('#seals-q')!;
+  const missing = document.querySelector<HTMLInputElement>('#seals-missing')!;
+
+  const read = (): string[] => {
+    try {
+      const v = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch {
+      return [];
+    }
+  };
+  let have = new Set(read());
+
+  const filter = () => {
+    const text = q.value.trim().toLowerCase();
+    items.forEach((li, i) => {
+      li.hidden = !li.textContent!.toLowerCase().includes(text) || (missing.checked && boxes[i].checked);
+    });
+    document.querySelector<HTMLElement>('#seals-none')!.hidden = items.some((li) => !li.hidden);
+  };
+  const paint = () => {
+    boxes.forEach((b) => (b.checked = have.has(b.value)));
+    document.querySelector('#seals-n')!.textContent = String(boxes.filter((b) => b.checked).length);
+    filter();
+  };
+
+  boxes.forEach((b) =>
+    b.addEventListener('change', () => {
+      if (b.checked) have.add(b.value);
+      else have.delete(b.value);
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...have]));
+      } catch {
+        document.querySelector<HTMLElement>('#seals-off')!.hidden = false;
+      }
+      paint();
+    }),
+  );
+  q.addEventListener('input', filter);
+  missing.addEventListener('change', filter);
+  // Otra pestaña cambió las marcas.
+  window.addEventListener('storage', (e) => {
+    if (e.key !== KEY) return;
+    have = new Set(read());
+    paint();
+  });
+  paint();
+</script>

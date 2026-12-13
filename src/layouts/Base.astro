@@ -16,6 +16,7 @@ const t = UI[lang];
       <a class="brand" href={`${base}/${lang}/`}>Royal Masters</a>
       <nav>
         {categories.map((c) => <a href={`${base}/${lang}/${c.id}/`}>{c.names[lang]}</a>)}
+        <a href={`${base}/${lang}/seals/`}>Seals</a>
       </nav>
       <div class="langs" aria-label={t.lang}>
         {langs.map((l) => <a href={`${base}/${l}/${switchPath}`} aria-current={l === lang ? 'true' : undefined}>{LANG_LABEL[l]}</a>)}
